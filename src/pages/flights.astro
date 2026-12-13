@@ -2,9 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 
 // Everything up here runs ONCE, when the site is built – not in the visitor's browser.
-// This is the area around Heathrow airport (latitude, longitude, distance in nautical miles).
-const latitude = 51.47;
-const longitude = -0.45;
+// This is the area around Manchester Airport airport (latitude, longitude, distance in nautical miles).
+const latitude = 53.354;
+const longitude = -2.275;
 const distance = 25;
 
 let planes = [];
@@ -21,7 +21,7 @@ try {
 const builtAt = new Date().toLocaleString('en-GB', { timeZone: 'Europe/London' });
 ---
 
-<Layout title="✈️ Planes near Heathrow">
+<Layout title="✈️ Planes near Manchester Airport">
   <p class="mb-4">
     Found <strong>{planes.length}</strong> planes. This list was made at <strong>{builtAt}</strong>.
   </p>

@@ -4,7 +4,7 @@ A website built with [Astro](https://docs.astro.build) and [Tailwind](https://ta
 
 ## 1. Start it up
 
-Open a terminal in this folder and run:
+Open a terminal in this folder (press Command + 5) and run:
 
 ```sh
 nvm use
