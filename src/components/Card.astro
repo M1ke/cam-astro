@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  href?: string;
+  emoji?: string;
+}
+
+const { title, href, emoji } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  href={href}
+  class="block rounded-xl bg-white p-5 shadow transition hover:-translate-y-1 hover:shadow-lg"
+>
+  <h2 class="mb-2 text-xl font-bold">{emoji} {title}</h2>
+  <div class="text-slate-600"><slot /></div>
+</Tag>

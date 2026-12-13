@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="📮 Postcode finder">
+  <p class="mb-4">Type a UK postcode. This one runs in your browser, every time you press the button.</p>
+
+  <form id="postcode-form" class="mb-6 flex gap-2">
+    <input
+      id="postcode-input"
+      value="SW1A 1AA"
+      class="flex-1 rounded-lg border-2 border-indigo-300 p-2 uppercase"
+    />
+    <button class="rounded-lg bg-indigo-600 px-4 py-2 font-bold text-white hover:bg-indigo-700">
+      Look up
+    </button>
+  </form>
+
+  <div id="result" class="rounded-xl bg-white p-5 shadow">Results will appear here.</div>
+</Layout>
+
+<script>
+  // Code inside a <script> tag runs in the visitor's browser, not when the site is built.
+  const form = document.querySelector('#postcode-form');
+  const input = document.querySelector('#postcode-input');
+  const result = document.querySelector('#result');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    result.textContent = 'Looking…';
+
+    const response = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(input.value)}`);
+    const data = await response.json();
+
+    if (data.status !== 200) {
+      result.textContent = `Hmm: ${data.error}`;
+      return;
+    }
+
+    const place = data.result;
+    result.innerHTML = `
+      <p class="text-2xl font-bold">${place.postcode}</p>
+      <p>Area: ${place.admin_district}, ${place.region ?? place.country}</p>
+      <p>Map position: ${place.latitude}, ${place.longitude}</p>
+      <a class="text-indigo-600 underline" target="_blank"
+         href="https://www.openstreetmap.org/?mlat=${place.latitude}&mlon=${place.longitude}#map=16/${place.latitude}/${place.longitude}">
+        See it on a map
+      </a>
+    `;
+  });
+</script>

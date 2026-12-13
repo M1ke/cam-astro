@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// getStaticPaths tells Astro which pages to make.
+// We return one entry per Pokémon, so Astro builds 151 pages from this one file!
+export async function getStaticPaths() {
+  const response = await fetch('https://pokeapi.co/api/v2/pokemon?limit=151');
+  const data = await response.json();
+  return data.results.map((pokemon) => ({
+    params: { name: pokemon.name },
+  }));
+}
+
+const { name } = Astro.params;
+const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
+const pokemon = await response.json();
+---
+
+<Layout title={name}>
+  <div class="flex flex-col items-center gap-4 rounded-xl bg-white p-6 shadow sm:flex-row">
+    <img src={pokemon.sprites.front_default} alt={name} width="192" height="192" class="pixelated" />
+    <ul class="space-y-2 text-lg">
+      <li>Number: <strong>#{pokemon.id}</strong></li>
+      <li>Type: <strong class="capitalize">{pokemon.types.map((t) => t.type.name).join(', ')}</strong></li>
+      <li>Height: <strong>{pokemon.height / 10} m</strong></li>
+      <li>Weight: <strong>{pokemon.weight / 10} kg</strong></li>
+    </ul>
+  </div>
+</Layout>
+
+<style>
+  .pixelated {
+    image-rendering: pixelated;
+  }
+</style>
